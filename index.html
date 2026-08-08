@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carla Ortiz | Frontend & Junior Tech Talent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: rgba(22, 24, 30, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #f97316; /* Naranja cálido distintivo */
+      --primary-glow: rgba(249, 115, 22, 0.15);
+      --accent: #14b8a6;  /* Turquesa tech como contraste */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 60%, rgba(20, 184, 166, 0.06) 0%, transparent 40%);
+    }
+
+    /* Fondo animado sutil de cuadrícula */
+    .grid-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header & Hero */
+    header {
+      padding: 6rem 0 4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(20, 184, 166, 0.1);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #ffffff 40%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subhead {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .bio {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+    }
+
+    /* Secciones generales */
+    section {
+      margin-bottom: 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .line {
+      flex-grow: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Tarjetas de Proyectos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(249, 115, 22, 0.4);
+      box-shadow: 0 12px 30px -10px var(--primary-glow);
+    }
+
+    .card-top {
+      margin-bottom: 1.5rem;
+    }
+
+    .project-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(255, 255, 255, 0.05);
+      color: #d1d5db;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Caso de Estudio */
+    .case-study {
+      background: linear-gradient(145deg, rgba(22, 24, 30, 0.8) 0%, rgba(15, 17, 23, 0.9) 100%);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-study::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 4px; height: 100%;
+      background: var(--accent);
+    }
+
+    .case-study h3 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .metrics {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .metrics h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .metrics ul {
+      list-style: none;
+    }
+
+    .metrics li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .metrics li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* Contacto & Footer */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 1.5rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn:hover {
+      background: #ea580c;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.4rem; }
+      .case-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid-bg"></div>
+
+  <div class="container">
+    <header>
+      <span class="badge">Disponible para oportunidades IT</span>
+      <h1>Carla Ortiz</h1>
+      <div class="subhead">Desarrolladora Frontend & Talento Tech Junior</div>
+      <p class="bio">
+        Enfocada en construir interfaces web dinámicas, interactivas y eficientes. 
+        Especializada en JavaScript, Vue.js, consumo de APIs REST y arquitecturas Single Page Application (SPA).
+      </p>
+    </header>
+
+    <main>
+      <section id="proyectos">
+        <div class="section-header">
+          <h2>Proyectos Destacados</h2>
+          <div class="line"></div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-top">
+              <span class="project-type">Single Page Application</span>
+              <h3>TechStore E-commerce</h3>
+              <p>Catálogo interactivo conectado a una API REST con filtrado en tiempo real y gestión de estado global centralizado.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">Vue 3</span>
+              <span class="tag">Vuex</span>
+              <span class="tag">Axios</span>
+              <span class="tag">REST API</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <span class="project-type">Fintech Web App</span>
+              <h3>Alke Wallet</h3>
+              <p>Simulador interactivo de billetera virtual con control de saldo, transferencias entre cuentas e historial transaccional.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">JavaScript ES6</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">DOM</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <span class="project-type">Productivity Tool</span>
+              <h3>Tareas-JS</h3>
+              <p>Gestor de tareas dinámico con persistencia de información en almacenamiento local y filtrado de estados.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">LocalStorage</span>
+              <span class="tag">UI/UX</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="caso-de-estudio">
+        <div class="section-header">
+          <h2>Caso de Estudio Técnico</h2>
+          <div class="line"></div>
+        </div>
+
+        <div class="case-study">
+          <span class="badge" style="margin-bottom: 0.5rem; background: rgba(249, 115, 22, 0.1); color: var(--primary); border-color: rgba(249, 115, 22, 0.3);">Arquitectura Frontend</span>
+          <h3>Catálogo E-commerce SPA (TechStore)</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            <strong>Desafío Principal:</strong> Crear una experiencia del cliente fluida sin recargas de página completas al navegar el catálogo, manteniendo la consistencia de los datos del inventario consumidos desde un servidor externo.
+          </p>
+          
+          <div class="case-grid">
+            <div>
+              <h4 style="color: #fff; margin-bottom: 0.5rem; font-size: 1.05rem;">Solución Implementada</h4>
+              <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">
+                Desarrollo de una interfaz modular con Vue 3 y Vue Router. Se delegó el almacenamiento y consumo de la API REST a un store centralizado con <strong>Vuex</strong>, permitiendo gestionar los estados de carga y errores de forma limpia y mantenible.
+              </p>
+              <div class="tags">
+                <span class="tag">Component Architecture</span>
+                <span class="tag">State Management</span>
+              </div>
+            </div>
+            <div class="metrics">
+              <h4>Métricas & Impacto</h4>
+              <ul>
+                <li>Navegación tipo SPA sin recargas de página</li>
+                <li>Filtrado dinámico del catálogo por categoría</li>
+                <li>Manejo centralizado del estado con Vuex</li>
+                <li>Código modular con componentes reutilizables</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto">
+        <div class="contact-box">
+          <h2 style="margin-bottom: 0.5rem; border: none; padding: 0;">¿Iniciamos una conversación?</h2>
+          <p style="color: var(--text-muted); max-width: 500px; margin: 0.5rem auto 1.5rem;">
+            Actualmente explorando nuevas oportunidades para integrarme como Talento Tech Junior en equipos dinámicos de desarrollo.
+          </p>
+          
+          <!-- Contenedor con múltiples enlaces de contacto -->
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
+            <!-- Botón de Correo -->
+            <a href="mailto:cvfernanda00@gmail.com" class="btn" style="background: var(--surface); border: 1px solid var(--border); color: var(--text-main); box-shadow: none;">
+               cvfernanda00@gmail.com
+            </a>
+            
+            <!-- Botón de LinkedIn -->
+            <a href="https://linkedin.com" target="_blank" class="btn" style="background: var(--surface); border: 1px solid var(--border); color: var(--text-main); box-shadow: none;">
+               LinkedIn
+            </a>
+
+            <!-- Botón Principal de GitHub -->
+            <a href="https://github.com/carla-ortiz03" target="_blank" class="btn">
+               Explorar mi GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Carla Ortiz. Desarrollado y publicado con GitHub Pages.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
